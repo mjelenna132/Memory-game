@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorija</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Početna stranica ─────────────────────────────────── -->
+    <div id="start-screen" class="screen active">
+        <div class="menu-container">
+
+            <div class="title-block">
+                <p class="deco-row">🌸 ✿ 🌸</p>
+                <h1 class="title">Memorija</h1>
+                <p class="subtitle">pronađi sve parove</p>
+            </div>
+
+            <div class="settings-section">
+                <p class="section-label">Težina</p>
+                <div class="btn-group" id="difficulty-group">
+                    <button class="opt-btn active" data-difficulty="easy">
+                        <span class="opt-name">Lako</span>
+                        <span class="opt-detail">2 × 3 · 3 para</span>
+                    </button>
+                    <button class="opt-btn" data-difficulty="medium">
+                        <span class="opt-name">Srednje</span>
+                        <span class="opt-detail">4 × 4 · 8 parova</span>
+                    </button>
+                    <button class="opt-btn" data-difficulty="hard">
+                        <span class="opt-name">Teško</span>
+                        <span class="opt-detail">5 × 6 · 15 parova</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <p class="section-label">Režim igre</p>
+                <div class="btn-group" id="mode-group">
+                    <button class="opt-btn active" data-mode="classic">
+                        <span class="opt-name">Klasični</span>
+                    </button>
+                    <button class="opt-btn" data-mode="timed">
+                        <span class="opt-name">Na vreme</span>
+                    </button>
+                </div>
+                <p class="mode-hint" id="mode-hint">
+                    Igraj bez vremenskog pritiska. Broji se broj poteza.
+                </p>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Pokreni igru</button>
+            <button id="lb-open-btn" class="ghost-btn">✿ Tabela rezultata</button>
+
+        </div>
+    </div>
+
+    <!-- ── Ekran igre ───────────────────────────────────────── -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="hud-chip">
+                <span class="hud-label">Nivo</span>
+                <span class="hud-value" id="hud-level">Lako</span>
+            </div>
+            <div class="hud-chip">
+                <span class="hud-label">Potezi</span>
+                <span class="hud-value" id="hud-moves">0</span>
+            </div>
+            <div class="hud-chip">
+                <span class="hud-label">Vreme</span>
+                <span class="hud-value" id="hud-timer">0:00</span>
+            </div>
+            <div class="hud-sep"></div>
+            <button class="ctrl-btn" id="pause-btn" title="Pauziraj">⏸</button>
+            <button class="ctrl-btn" id="mute-btn" title="Isključi zvuk">🔊</button>
+            <button class="ctrl-btn" id="home-btn" title="Nazad na početak">←</button>
+        </div>
+
+        <div class="grid-wrap">
+            <div id="card-grid" class="card-grid"></div>
+        </div>
+
+        <div id="pause-overlay" class="pause-overlay hidden">
+            <div class="pause-box">
+                <span class="pause-icon">⏸</span>
+                <p class="pause-text">Igra je pauzirana</p>
+                <button class="primary-btn" id="resume-btn">▶ Nastavi igru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Ekran kraja igre ─────────────────────────────────── -->
+    <div id="end-screen" class="screen">
+        <div class="end-card">
+            <span class="end-emoji" id="end-emoji">🎀</span>
+            <h2 class="end-title" id="end-title">Bravo!</h2>
+            <p class="end-sub" id="end-sub">Pronašla si sve parove!</p>
+
+            <div class="end-stats">
+                <div class="end-stat-chip">
+                    <span class="end-stat-label">Potezi</span>
+                    <span class="end-stat-value" id="end-moves">—</span>
+                </div>
+                <div class="end-divider"></div>
+                <div class="end-stat-chip">
+                    <span class="end-stat-label">Vreme</span>
+                    <span class="end-stat-value" id="end-time">—</span>
+                </div>
+            </div>
+
+            <div class="name-form">
+                <p class="name-label">Upiši ime za tabelu rezultata:</p>
+                <div class="name-row">
+                    <input type="text" id="player-name" class="name-input"
+                           placeholder="Tvoje ime…" maxlength="20" autocomplete="off">
+                    <button id="save-score-btn" class="save-btn">Sačuvaj</button>
+                </div>
+                <p class="save-confirm hidden" id="save-confirm">✓ Sačuvano!</p>
+            </div>
+
+            <div class="end-actions">
+                <button id="view-lb-btn" class="ghost-btn">✿ Tabela rezultata</button>
+                <button id="back-btn" class="primary-btn">Nazad na početak</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Tabela rezultata ─────────────────────────────────── -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="lb-container">
+
+            <div class="lb-header">
+                <p class="deco-row">🌸 ✿ 🌸</p>
+                <h2 class="lb-title">Tabela rezultata</h2>
+            </div>
+
+            <div class="lb-tabs">
+                <button class="tab-btn active" data-tab="classic">Klasični</button>
+                <button class="tab-btn" data-tab="timed">Na vreme</button>
+            </div>
+
+            <div class="lb-table-wrap">
+                <table class="lb-table">
+                    <thead id="lb-thead"></thead>
+                    <tbody id="lb-tbody"></tbody>
+                </table>
+                <p class="lb-empty hidden" id="lb-empty">Još uvek nema rezultata. 🌸</p>
+            </div>
+
+            <div class="lb-actions">
+                <button id="lb-back-btn" class="primary-btn">Nazad</button>
+                <button id="clear-lb-btn" class="danger-btn">🗑 Očisti tabelu</button>
+            </div>
+
+        </div>
+    </div>
+
+    <audio id="bg-music" src="pesmica.mp3" loop></audio>
+
+    <script src="jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
